@@ -82,9 +82,9 @@ function sourceFor(processValue: string, localValue: string) {
 }
 
 function getSetupStatus(envLocalExists: boolean, hasMoenvKey: boolean, hasCwaKey: boolean) {
-  if (!envLocalExists) return "missing-env-local" as const;
-  if (!hasMoenvKey || !hasCwaKey) return "missing-api-key" as const;
-  return "ready" as const;
+  if (hasMoenvKey && hasCwaKey) return "ready" as const;
+  if (envLocalExists) return "missing-api-key" as const;
+  return "missing-env-local" as const;
 }
 
 function getSetupMessage(setupStatus: ServerEnvDiagnostics["setupStatus"]) {
